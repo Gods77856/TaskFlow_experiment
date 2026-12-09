@@ -1,0 +1,4 @@
+﻿[EXP-03.md] exit=0 -> Estructura válida; revisar semántica, contratos y evidencia por separado.
+[EXP-04.md] exit=0 -> Estructura válida; revisar semántica, contratos y evidencia por separado.
+[EXP-05.md] exit=0 -> Estructura válida; revisar semántica, contratos y evidencia por separado.
+[EXP-06.md] exit=0 -> Estructura válida; revisar semántica, contratos y evidencia por separado.
