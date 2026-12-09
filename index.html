@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'"
+  >
+  <title>TaskFlow — Gestor de tareas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles/app.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <div class="brand-copy">
+          <h1 class="app-title">TaskFlow</h1>
+          <p class="app-subtitle">Organizá tus pendientes diarios de forma simple y local.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main">
+    <div class="container main-stack">
+      <section
+        id="storage-banner"
+        class="storage-banner"
+        role="alert"
+        aria-atomic="true"
+        hidden
+      >
+        <div class="storage-banner__content">
+          <p id="storage-banner-title" class="storage-banner__title"></p>
+          <p id="storage-banner-message" class="storage-banner__message"></p>
+        </div>
+        <div class="storage-banner__actions">
+          <button
+            type="button"
+            id="btn-reset-storage"
+            class="btn btn--danger-outline"
+            hidden
+          >
+            Restablecer almacenamiento
+          </button>
+          <button
+            type="button"
+            id="btn-retry-save"
+            class="btn btn--secondary"
+            hidden
+          >
+            Reintentar guardado
+          </button>
+        </div>
+      </section>
+
+      <section class="card create-card" aria-labelledby="create-heading">
+        <h2 id="create-heading" class="section-heading">Nueva tarea</h2>
+        <form id="task-form" class="create-form" novalidate>
+          <div class="create-form__fields">
+            <div class="field field--title">
+              <label for="task-title" class="field-label">Título de la tarea</label>
+              <input
+                type="text"
+                id="task-title"
+                name="titulo"
+                class="input"
+                placeholder="Ej.: Preparar informe semanal"
+                autocomplete="off"
+                aria-required="true"
+              >
+            </div>
+
+            <div class="field field--priority">
+              <label for="task-priority" class="field-label">Prioridad</label>
+              <select id="task-priority" name="prioridad" class="select">
+                <option value="alta">Alta</option>
+                <option value="media" selected>Media</option>
+                <option value="baja">Baja</option>
+              </select>
+            </div>
+
+            <div class="field field--submit">
+              <button type="submit" id="btn-add-task" class="btn btn--primary create-form__submit">
+                Agregar tarea
+              </button>
+            </div>
+          </div>
+
+          <p id="task-title-error" class="field-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="card summary-card" aria-label="Resumen de tareas">
+        <div class="summary-metrics">
+          <div class="summary-metric">
+            <span class="summary-metric__label">Total</span>
+            <strong id="counter-total" class="summary-metric__value">0</strong>
+          </div>
+          <div class="summary-metric summary-metric--pending">
+            <span class="summary-metric__label">Pendientes</span>
+            <strong id="counter-pending" class="summary-metric__value">0</strong>
+          </div>
+          <div class="summary-metric summary-metric--completed">
+            <span class="summary-metric__label">Completadas</span>
+            <strong id="counter-completed" class="summary-metric__value">0</strong>
+          </div>
+        </div>
+        <p id="counter-showing" class="summary-showing">Mostrando 0 de 0</p>
+      </section>
+
+      <section class="card filters-card" aria-labelledby="filters-heading">
+        <div class="filters-header">
+          <h2 id="filters-heading" class="section-heading">Filtros</h2>
+          <button
+            type="button"
+            id="btn-clear-filters"
+            class="btn btn--ghost btn--compact"
+            disabled
+          >
+            Limpiar filtros
+          </button>
+        </div>
+
+        <div class="filters-grid">
+          <div class="filter-group filter-group--status">
+            <span id="filter-status-label" class="field-label">Estado</span>
+            <div
+              class="segmented-control"
+              role="group"
+              aria-labelledby="filter-status-label"
+            >
+              <button
+                type="button"
+                class="segmented-control__btn segmented-control__btn--active"
+                data-filter-status="todas"
+                aria-pressed="true"
+              >
+                Todas
+              </button>
+              <button
+                type="button"
+                class="segmented-control__btn"
+                data-filter-status="pendientes"
+                aria-pressed="false"
+              >
+                Pendientes
+              </button>
+              <button
+                type="button"
+                class="segmented-control__btn"
+                data-filter-status="completadas"
+                aria-pressed="false"
+              >
+                Completadas
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-group filter-group--priority">
+            <label for="filter-priority" class="field-label">Prioridad</label>
+            <select id="filter-priority" class="select" name="filtroPrioridad">
+              <option value="todas" selected>Todas</option>
+              <option value="alta">Alta</option>
+              <option value="media">Media</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+
+          <div class="filter-group filter-group--search">
+            <label for="filter-search" class="field-label">Buscar</label>
+            <input
+              type="search"
+              id="filter-search"
+              class="input"
+              name="busqueda"
+              placeholder="Buscar por título..."
+              autocomplete="off"
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="tasks-section" aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading" class="sr-only">Lista de tareas</h2>
+
+        <ul
+          id="task-list"
+          class="task-list"
+          tabindex="-1"
+          aria-label="Lista de tareas"
+          hidden
+        ></ul>
+
+        <div id="empty-initial" class="card empty-state" hidden>
+          <p class="empty-state__title">Sin tareas registradas</p>
+          <p class="empty-state__text">
+            Aún no tenés tareas. Escribí tu primera tarea arriba y elegí su prioridad.
+          </p>
+        </div>
+
+        <div id="empty-no-match" class="card empty-state empty-state--filtered" hidden>
+          <p class="empty-state__title">Filtro sin coincidencias</p>
+          <p id="empty-no-match-detail" class="empty-state__text">
+            Ninguna tarea coincide con los filtros aplicados.
+          </p>
+          <button
+            type="button"
+            id="btn-empty-clear-filters"
+            class="btn btn--primary"
+          >
+            Limpiar filtros
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <aside
+    id="undo-toast"
+    class="undo-toast"
+    role="status"
+    aria-atomic="true"
+    hidden
+  >
+    <p id="undo-toast-message" class="undo-toast__message"></p>
+    <button type="button" id="btn-undo-delete" class="btn btn--undo">
+      Deshacer
+    </button>
+  </aside>
+
+  <div
+    id="live-status"
+    class="sr-only"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+</body>
+</html>
