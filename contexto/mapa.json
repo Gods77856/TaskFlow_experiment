@@ -1,0 +1,262 @@
+{
+  "esquema": 1,
+  "generado_utc": "2026-12-09T21:36:53.474443+00:00",
+  "proyecto": "C:\\Users\\Facu\\.gemini\\antigravity\\scratch\\experimento-taskflow",
+  "revision_git": "df22e25d02a8f5eeeeded55fb6d73e967e8e85d7",
+  "huella": "2baf1d0fa21ed561e43adea96d55ad91051ed78c564392d4ecaf85e1e87abfb9",
+  "archivos": {
+    "docs/deuda-tecnica.md": {
+      "sha256": "50adae5287a36dbeb2a1939cbba71be8d236c590e3fda619fdfca5a8625ff5aa",
+      "bytes": 2229,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "docs/informe-experimento.md": {
+      "sha256": "9d1c51bf5697d49dbd65106be748ff4a1cc30961130e69ac5c0cd4ec4b59803a",
+      "bytes": 11278,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "docs/operacion.md": {
+      "sha256": "d8c1758865b689ad997f5718f1fb1416f6180539ea871210b51b3ecf6e884a29",
+      "bytes": 6265,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "prs/PR-05-entrega-cierre.md": {
+      "sha256": "be041a5f89e50e07cdf14996413d27ba7f1036dd88824d79ebd66cf212b3bc41",
+      "bytes": 1222,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    ".github/pull_request_template.md": {
+      "sha256": "15f5fc32f961b3cc08eedc789ed5c1f1ad8df63603cffddd1a46363d7f971325",
+      "bytes": 922,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    ".gitignore": {
+      "sha256": "dcedfd2d043cdc5a97ec94ef6bd1816573a373f321bebbd5e55934e856317e25",
+      "bytes": 125,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "AGENTS.md": {
+      "sha256": "246f99810cc63eee29fdf1c592b9d5dc43d3cf0bfdb9701d4ae66d0f7694f180",
+      "bytes": 2271,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "README.md": {
+      "sha256": "c4c3e2d8f9c9f050ae97b5ac046b9816e2222b396be4e669ce972595f2d2eaff",
+      "bytes": 4881,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "backlog/EXP-03.md": {
+      "sha256": "1f351c24eb6ef90d8e13debfc60c72c3f40aa2a01def702213157d1151192e65",
+      "bytes": 5769,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "backlog/EXP-04.md": {
+      "sha256": "eea198e7f741b03b15ec1001a97398a750940353bcd5afdd28c5b9d64ce5e89b",
+      "bytes": 5437,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "backlog/EXP-05.md": {
+      "sha256": "93d0ca25f9da9d27c98610790235d6f400cf5d65e2b4d94ba69d94c2e55b2844",
+      "bytes": 3450,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "backlog/EXP-06.md": {
+      "sha256": "a32c478657fc6b14a3c147b1c7fe095a1bec85cd4fc6336dbe27a89cf4f7e47e",
+      "bytes": 3177,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "backlog/tablero.md": {
+      "sha256": "5f0eb0fddf0a1a23e336a6cb0d8835323006c926b243f3882cef77da5ed5b91e",
+      "bytes": 2070,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "brief.md": {
+      "sha256": "88fbe9f0f6799f7ab6aa825d40af01e048882d8ad5fdec2ce05536ff141000d8",
+      "bytes": 2300,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "configuracion-proceso.md": {
+      "sha256": "b5e1916cbb95683a8454cd6a5acccbb6793edae2df540be364f3067888188a10",
+      "bytes": 2731,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "decisiones.md": {
+      "sha256": "323bf8d7c63efb5e8d1cacb203a7017025798e8d6383842802e9461d966cfcde",
+      "bytes": 1230,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "docs/arquitectura.md": {
+      "sha256": "fc94fac636804ebbcb6a69760b638fc5b8dd2651e66001721ea80c0298b77e1b",
+      "bytes": 8321,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "docs/casos-uso/CU-01.md": {
+      "sha256": "a1eec35360b2e2c8d8f9b50dfa26c00d57db86935848d85cef9da03aee36e3c4",
+      "bytes": 4696,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "docs/decisiones/DEC-01-arquitectura-vanilla.md": {
+      "sha256": "81548fba24d3b9995f49bfe1099b4cf416042be5360b6dc482ca358267d4bb8e",
+      "bytes": 2104,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "docs/experimento-protocolo.md": {
+      "sha256": "d60db2d3a03a972e6909159b1140573f44ec990326f84aa4e0113a1172d55a93",
+      "bytes": 3076,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "docs/qa-informe.md": {
+      "sha256": "ae06fdfd2ef7ffe15fc5a27094fff7f1e3ccf79ea3ea756f21602912960afc70",
+      "bytes": 4732,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "docs/requisitos.md": {
+      "sha256": "e9acf4e736d2ea06e3d49f7cc471011624e2a8c3f1fa3fc2f1c1658811c69c34",
+      "bytes": 9116,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "docs/revision-informe.md": {
+      "sha256": "fbabe6ba2182258cc373c63045d7fb4e2da1df57dcc2e83d7f114aab2d5a723e",
+      "bytes": 1277,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "docs/ux.md": {
+      "sha256": "a3bf83cd05b8c99891bd8990b918350bd5a277dee5fa49da5a6752ca319e38d9",
+      "bytes": 12260,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "index.html": {
+      "sha256": "45d2fe28e2c81f486f9341b87e734a2659cbf1814358c447917932455b1da4a5",
+      "bytes": 8466,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "package.json": {
+      "sha256": "3ed4c384b9fd7b755755f15836f4967174f2b361a38f4173e489d38b543a132c",
+      "bytes": 135,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "prs/PR-01-especificacion.md": {
+      "sha256": "3acfc7b588395fbd69d4bcd058b2f37b4ced916a67b77531cbe19481da50a81b",
+      "bytes": 1260,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "prs/PR-02-arquitectura-backlog.md": {
+      "sha256": "9b12cc9698576aa38cc072087e006f778f81624a622c3b30b7262a2bc977bbf6",
+      "bytes": 1069,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "prs/PR-03-dominio-persistencia.md": {
+      "sha256": "dbe80669928e4f64f9caf721c6c0f4b2c7b370b52a91d03896239a035cb7c5cf",
+      "bytes": 1180,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "prs/PR-04-interfaz-y-validacion.md": {
+      "sha256": "6a51d31c2ebe268a075aacb9541a9f5d3facb0452c9e33f3cdd8b5945f20e273",
+      "bytes": 1603,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "src/app.js": {
+      "sha256": "d1d2de5fbba6703f5c51024b8dccf92f8b137d4e9d72c78dca56542caf3f9687",
+      "bytes": 35779,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "src/domain.js": {
+      "sha256": "2bdef7c5c28d112cafc0b20907825e75d54154f424531b4756d9bdf168e6f42f",
+      "bytes": 14230,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "src/storage.js": {
+      "sha256": "56dfc0ca15421a641c8fdf35641aaae1a8500bf556761a4a81554365859fb647",
+      "bytes": 10673,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "styles/app.css": {
+      "sha256": "d7ddd69496f7e5619458e9732c5a33463e991bb4c860a7662c4fb1a0287196b4",
+      "bytes": 19073,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "tests/domain.test.mjs": {
+      "sha256": "39ec99734f048a6d1a9087fbbcd11f7024983ce6e5970c47e53e2f301e85fd63",
+      "bytes": 24236,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    },
+    "tests/storage.test.mjs": {
+      "sha256": "d3b901993af2f2c94d6228ed3ae1325f4927e2d3ec301e2fb26e37e14850ea20",
+      "bytes": 18084,
+      "metodo": "ruta; consultar símbolos con herramientas del lenguaje",
+      "simbolos": [],
+      "importaciones": []
+    }
+  },
+  "limites": "AST de Python; otros lenguajes: rutas, sin grafo semántico. Omite rutas conocidas de secretos y archivos generados; no detecta todo secreto mal ubicado."
+}

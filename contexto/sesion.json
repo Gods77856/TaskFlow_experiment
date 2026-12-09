@@ -1,17 +1,17 @@
 {
   "esquema": 1,
-  "modo_autonomia": "guiado",
-  "nivel_ceremonia": "T1",
+  "modo_autonomia": "ceo_autonomo",
+  "nivel_ceremonia": "T2",
   "rama_activa": "main",
-  "commit_base": null,
-  "ticket_activo": null,
-  "fase_actual": "INICIO",
-  "iteraciones_usadas": 0,
+  "commit_base": "df22e25d02a8f5eeeeded55fb6d73e967e8e85d7",
+  "ticket_activo": "EXP-06",
+  "fase_actual": "CERRADO_V1.0.0_EXP",
+  "iteraciones_usadas": 1,
   "limite_iteraciones": 3,
-  "delegaciones_usadas": 0,
-  "limite_delegaciones": 6,
+  "delegaciones_usadas": 13,
+  "limite_delegaciones": 15,
   "delegaciones": [],
   "decisiones_pendientes_ceo": [],
-  "ultimo_punto_seguro": "Plantilla inicial sin trabajo de producto realizado",
-  "actualizado_utc": null
+  "ultimo_punto_seguro": "Release local v1.0.0-exp verificada en main con 29/29 tests y 0 bloqueantes",
+  "actualizado_utc": "2026-12-09T21:36:54.138776+00:00"
 }

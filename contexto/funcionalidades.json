@@ -1,4 +1,100 @@
 {
   "esquema": 1,
-  "funcionalidades": []
+  "funcionalidades": [
+    {
+      "id": "TF-DOMINIO-STORAGE",
+      "descripcion": "Modelo de dominio puro y persistencia resiliente localStorage (taskflow:v1) con 29 tests node --test",
+      "verificacion": {
+        "comando": "node --test tests/*.test.mjs",
+        "evidencia": "evidencia/exp05-tests-post-fix.txt",
+        "resultado": "APROBADA",
+        "fecha": "2026-12-09"
+      },
+      "criterios_aceptacion": [
+        "CA-01",
+        "CA-02",
+        "CA-03",
+        "CA-04",
+        "CA-05",
+        "CA-06",
+        "CA-07",
+        "CA-08",
+        "CA-09",
+        "CA-10",
+        "CA-11",
+        "CA-12",
+        "CA-13"
+      ],
+      "archivos": [
+        "src/domain.js",
+        "src/storage.js",
+        "package.json",
+        "tests/domain.test.mjs",
+        "tests/storage.test.mjs"
+      ],
+      "aceptacion_humana": "PENDIENTE",
+      "estado_tecnico": "VERIFICADA",
+      "huella_evidencia": "bb3b1dbcc542b09c240d73c8358edb38b468bf397d47075b6907b360eef68869",
+      "huella_proyecto": "2baf1d0fa21ed561e43adea96d55ad91051ed78c564392d4ecaf85e1e87abfb9",
+      "huellas_archivos": {
+        "src/domain.js": "2bdef7c5c28d112cafc0b20907825e75d54154f424531b4756d9bdf168e6f42f",
+        "src/storage.js": "56dfc0ca15421a641c8fdf35641aaae1a8500bf556761a4a81554365859fb647",
+        "package.json": "3ed4c384b9fd7b755755f15836f4967174f2b361a38f4173e489d38b543a132c",
+        "tests/domain.test.mjs": "39ec99734f048a6d1a9087fbbcd11f7024983ce6e5970c47e53e2f301e85fd63",
+        "tests/storage.test.mjs": "d3b901993af2f2c94d6228ed3ae1325f4927e2d3ec301e2fb26e37e14850ea20"
+      },
+      "revision_git": "df22e25d02a8f5eeeeded55fb6d73e967e8e85d7",
+      "entorno_registrado": {
+        "python": "3.14.6",
+        "sistema": "Windows",
+        "release": "10"
+      },
+      "actualizado_utc": "2026-12-09T21:36:53.826531+00:00"
+    },
+    {
+      "id": "TF-UI-WEB",
+      "descripcion": "Interfaz web HTML5 semantica, CSS3 responsive (375x667 y 1280x800), CRUD, filtros AND, Deshacer 5s y anti-XSS",
+      "verificacion": {
+        "comando": "node --test tests/*.test.mjs + browser E2E (docs/qa-informe.md)",
+        "evidencia": "evidencia/exp05-tests-post-fix.txt",
+        "resultado": "APROBADA",
+        "fecha": "2026-12-09"
+      },
+      "criterios_aceptacion": [
+        "CA-01",
+        "CA-02",
+        "CA-03",
+        "CA-04",
+        "CA-05",
+        "CA-06",
+        "CA-07",
+        "CA-08",
+        "CA-09",
+        "CA-10",
+        "CA-11",
+        "CA-14"
+      ],
+      "archivos": [
+        "index.html",
+        "styles/app.css",
+        "src/app.js"
+      ],
+      "aceptacion_humana": "PENDIENTE",
+      "estado_tecnico": "VERIFICADA",
+      "huella_evidencia": "bb3b1dbcc542b09c240d73c8358edb38b468bf397d47075b6907b360eef68869",
+      "huella_proyecto": "2baf1d0fa21ed561e43adea96d55ad91051ed78c564392d4ecaf85e1e87abfb9",
+      "huellas_archivos": {
+        "index.html": "45d2fe28e2c81f486f9341b87e734a2659cbf1814358c447917932455b1da4a5",
+        "styles/app.css": "d7ddd69496f7e5619458e9732c5a33463e991bb4c860a7662c4fb1a0287196b4",
+        "src/app.js": "d1d2de5fbba6703f5c51024b8dccf92f8b137d4e9d72c78dca56542caf3f9687"
+      },
+      "revision_git": "df22e25d02a8f5eeeeded55fb6d73e967e8e85d7",
+      "entorno_registrado": {
+        "python": "3.14.6",
+        "sistema": "Windows",
+        "release": "10"
+      },
+      "actualizado_utc": "2026-12-09T21:36:54.029985+00:00"
+    }
+  ]
 }

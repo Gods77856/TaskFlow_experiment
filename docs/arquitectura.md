@@ -51,7 +51,7 @@ Dependencias estrictamente unidireccionales: `index.html + app.css` → `src/app
 - **Política de recuperación:**
   1. Error de validación (`RN-04`): nunca muta memoria ni `localStorage`.
   2. Corrupción al iniciar (`CORRUPT_JSON`, `INVALID_SCHEMA`, `PARTIAL_CORRUPTION`): **no sobrescribe `localStorage` silenciosamente**; arranca seguro (`[]` o ítems válidos) y muestra banner `role="alert"` con `Restablecer almacenamiento` (`storage.reset(appState.tasks)`).
-  3. Fallo de escritura (`QUOTA_EXCEEDED`, `SECURITY_ERROR`, `STORAGE_UNAVAILABLE`): mantiene cambio en memoria (`memory-only`) con banner `role="alert"` y botón `Reintentar guardado` (`Restablecer almacenamiento` ante cuota).
+  3. Fallo de escritura (`QUOTA_EXCEEDED`, `SECURITY_ERROR`, `STORAGE_UNAVAILABLE`): mantiene cambio en memoria (`memory-only`) con banner `role="alert"` y botón `Reintentar guardado` (ocultando `Restablecer almacenamiento` ante cuota para no destruir el snapshot previo; decisión cerrada en `B-01/DEF-QA-01`).
   4. Multi-pestaña (`window.addEventListener('storage', ...)`): recarga `taskflow:v1` con política *last-write-wins*, preservando edición en curso salvo que la tarea haya sido eliminada en otra pestaña.
 
 ---
