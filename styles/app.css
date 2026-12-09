@@ -3,7 +3,7 @@
   --color-surface: #FFFFFF;
   --color-surface-subtle: #F1F5F9;
   --color-border: #E2E8F0;
-  --color-border-strong: #CBD5E1;
+  --color-border-strong: #64748B;
 
   --color-text: #0F172A;
   --color-text-secondary: #475569;
@@ -282,7 +282,7 @@ select {
 
 .input:hover,
 .select:hover {
-  border-color: #94A3B8;
+  border-color: #475569;
 }
 
 .input:focus-visible,
@@ -358,7 +358,7 @@ select {
 
 .btn--secondary:hover:not(:disabled) {
   background-color: var(--color-surface-subtle);
-  border-color: #94A3B8;
+  border-color: #475569;
 }
 
 .btn--ghost {

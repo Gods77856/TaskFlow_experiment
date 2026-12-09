@@ -334,19 +334,45 @@ export function createTaskStorage(options = {}) {
       };
     }
 
+    let payload;
     try {
-      resolved.backend.removeItem(resolvedKey);
-      const payload = JSON.stringify({
+      payload = JSON.stringify({
         version: SCHEMA_VERSION,
         tasks: sanitized.tasks,
       });
-      resolved.backend.setItem(resolvedKey, payload);
+    } catch (error) {
+      return classifyWriteError(error);
+    }
+
+    let previousRaw = null;
+    let didRemove = false;
+
+    try {
+      if (typeof resolved.backend.getItem === 'function') {
+        previousRaw = resolved.backend.getItem(resolvedKey);
+      }
+
+      if (sanitized.tasks.length > 0) {
+        resolved.backend.setItem(resolvedKey, payload);
+      } else {
+        resolved.backend.removeItem(resolvedKey);
+        didRemove = true;
+        resolved.backend.setItem(resolvedKey, payload);
+      }
+
       return {
         ok: true,
         errorCode: null,
         message: null,
       };
     } catch (error) {
+      if (didRemove && typeof previousRaw === 'string') {
+        try {
+          resolved.backend.setItem(resolvedKey, previousRaw);
+        } catch {
+          // Mejor esfuerzo para restaurar el snapshot previo si el backend rechaza la recuperación.
+        }
+      }
       return classifyWriteError(error);
     }
   }

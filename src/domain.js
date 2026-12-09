@@ -427,7 +427,7 @@ export function restoreTask(tasks, task, index = 0) {
     ok: true,
     restored: true,
     task: validTask,
-    tasks: nextTasks,
+    tasks: sortTasks(nextTasks),
   };
 }
 

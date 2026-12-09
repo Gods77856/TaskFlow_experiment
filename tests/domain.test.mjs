@@ -129,6 +129,20 @@ describe('Validación de título y límites (CA-01, CA-02, CA-03, CA-04)', () =>
     }
   });
 
+  it('rechaza createTask con prioridad inválida sin mutar la colección', () => {
+    const base = createTask([], { titulo: 'Tarea base' }, { now: '2026-12-09T10:00:00.000Z' }).tasks;
+    const snapshot = structuredClone(base);
+
+    for (const badPriority of ['urgente', 'ALTA', '', null, 123]) {
+      const res = createTask(base, { titulo: 'Título válido', prioridad: badPriority });
+      assert.equal(res.ok, false);
+      assert.equal(res.code, 'INVALID_PRIORITY');
+      assert.ok(typeof res.message === 'string' && res.message.length > 0);
+      assert.deepEqual(res.tasks, snapshot);
+      assert.deepEqual(base, snapshot);
+    }
+  });
+
   it('CA-03: acepta longitudes límite 1 y 200 tras trim() y rechaza 201 sin mutar', () => {
     const oneChar = createTask([], { titulo: '  a  ' }, { now: '2026-12-09T10:00:00.000Z' });
     assert.equal(oneChar.ok, true);
@@ -316,6 +330,53 @@ describe('Edición con invariantes, toggle y eliminación/restauración (CA-05..
     const invalidRestore = restoreTask(del.tasks, { id: '', titulo: '' });
     assert.equal(invalidRestore.ok, false);
     assert.equal(invalidRestore.code, 'INVALID_TASK_RECORD');
+
+    // Rechaza deleteTask con ID inexistente o inválido sin mutar
+    const snapshotBeforeMissing = structuredClone(restored1.tasks);
+    for (const missingId of ['no-existe', '', null, undefined]) {
+      const missingDel = deleteTask(restored1.tasks, missingId);
+      assert.equal(missingDel.ok, false);
+      assert.equal(missingDel.code, 'TASK_NOT_FOUND');
+      assert.ok(typeof missingDel.message === 'string' && missingDel.message.length > 0);
+      assert.deepEqual(missingDel.tasks, snapshotBeforeMissing);
+      assert.deepEqual(restored1.tasks, snapshotBeforeMissing);
+    }
+  });
+
+  it('DEF-QA-05: restoreTask conserva el orden canónico descendente por creadaEn incluso tras crear otra tarea antes de Deshacer', () => {
+    const clock = makeClock();
+    let tasks = [];
+    tasks = createTask(tasks, { titulo: 'Primera', prioridad: 'baja' }, { now: clock, idGenerator: () => 'id-1' }).tasks;
+    tasks = createTask(tasks, { titulo: 'Segunda', prioridad: 'media' }, { now: clock, idGenerator: () => 'id-2' }).tasks;
+    tasks = createTask(tasks, { titulo: 'Tercera', prioridad: 'alta' }, { now: clock, idGenerator: () => 'id-3' }).tasks;
+
+    // Eliminar la más reciente (índice 0) y crear una tarea aún más nueva antes de pulsar Deshacer
+    const deleted = deleteTask(tasks, 'id-3');
+    assert.equal(deleted.ok, true);
+    assert.equal(deleted.removedIndex, 0);
+
+    const afterCreate = createTask(
+      deleted.tasks,
+      { titulo: 'Cuarta más nueva', prioridad: 'alta' },
+      { now: clock, idGenerator: () => 'id-4' },
+    );
+    assert.equal(afterCreate.ok, true);
+    assert.deepEqual(afterCreate.tasks.map((t) => t.id), ['id-4', 'id-2', 'id-1']);
+
+    const restored = restoreTask(afterCreate.tasks, deleted.removed, deleted.removedIndex);
+    assert.equal(restored.ok, true);
+    assert.equal(restored.restored, true);
+    assert.deepEqual(
+      restored.tasks.map((t) => t.id),
+      ['id-4', 'id-3', 'id-2', 'id-1'],
+      'Debe mantener el orden descendente canónico por creadaEn',
+    );
+
+    // Incluso si se pasa un índice desfasado para la tarea más antigua, se reubica según creadaEn
+    const deletedOldest = deleteTask(restored.tasks, 'id-1');
+    const restoredOldest = restoreTask(deletedOldest.tasks, deletedOldest.removed, 0);
+    assert.equal(restoredOldest.ok, true);
+    assert.deepEqual(restoredOldest.tasks.map((t) => t.id), ['id-4', 'id-3', 'id-2', 'id-1']);
   });
 });
 

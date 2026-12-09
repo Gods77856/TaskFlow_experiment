@@ -258,10 +258,13 @@ function renderStorageBanner() {
   dom.storageBannerTitle.textContent = isQuota
     ? 'Cuota de almacenamiento agotada (modo en memoria)'
     : 'Almacenamiento local no disponible (modo en memoria)';
-  dom.storageBannerMessage.textContent =
+  const baseMessage =
     message || 'No se pudieron persistir los cambios en localStorage. Permanecen solo en memoria.';
+  dom.storageBannerMessage.textContent = isQuota
+    ? `${baseMessage} Liberá espacio en el navegador o eliminá algunas tareas y pulsá «Reintentar guardado».`
+    : baseMessage;
   dom.btnRetrySave.hidden = false;
-  dom.btnResetStorage.hidden = !isQuota;
+  dom.btnResetStorage.hidden = true;
 }
 
 function renderUndoBar() {
@@ -584,6 +587,8 @@ function handleCreateTitleInput() {
   const check = validateTitle(dom.titleInput.value);
   if (check.ok) {
     clearCreateValidationError();
+  } else if (dom.titleError.textContent !== check.message) {
+    setCreateValidationError(check.message);
   }
 }
 
@@ -777,6 +782,10 @@ function handleDeleteTask(taskId) {
 
   clearUndoBuffer();
   const timerId = window.setTimeout(() => {
+    const activeEl = document.activeElement;
+    if (activeEl && dom.undoToast.contains(activeEl)) {
+      focusAfterListChange(filterTasks(appState.tasks, appState.filters), 0, true);
+    }
     appState.undoBuffer = null;
     renderUndoBar();
   }, UNDO_TIMEOUT_MS);
@@ -933,6 +942,10 @@ function handleTaskListInput(event) {
       appState.editError = null;
       const errorEl = document.getElementById('task-edit-error');
       syncInlineEditErrorDom(target, errorEl, null);
+    } else if (appState.editError !== check.message) {
+      appState.editError = check.message;
+      const errorEl = document.getElementById('task-edit-error');
+      syncInlineEditErrorDom(target, errorEl, check.message);
     }
   }
 }
@@ -974,53 +987,83 @@ function handleExternalStorageChange(event) {
   }
 
   const activeEl = document.activeElement;
-  const wasInEditTitle = activeEl && activeEl.id === 'task-edit-title';
-  const wasInEditPriority = activeEl && activeEl.id === 'task-edit-priority';
-  const wasInEditForm = Boolean(
-    activeEl instanceof Element && activeEl.closest('form.task-edit-form'),
-  );
+  const activeEditForm =
+    activeEl instanceof Element ? activeEl.closest('form.task-edit-form') : null;
+  const wasInEditForm = Boolean(activeEditForm && dom.taskList.contains(activeEditForm));
+  const wasInEditTitle = wasInEditForm && activeEl.id === 'task-edit-title';
+  const wasInEditPriority = wasInEditForm && activeEl.id === 'task-edit-priority';
+  const wasInEditSave = wasInEditForm && activeEl.classList.contains('task-btn-save');
+  const wasInEditCancel = wasInEditForm && activeEl.classList.contains('task-btn-cancel');
   const selectionStart = wasInEditTitle ? activeEl.selectionStart : null;
   const selectionEnd = wasInEditTitle ? activeEl.selectionEnd : null;
+  const hadUndoBuffer = Boolean(appState.undoBuffer);
+  const wasInUndoToast = Boolean(activeEl && dom.undoToast.contains(activeEl));
+
+  const prevEditingId = appState.editingId;
+  const prevVisible =
+    prevEditingId !== null ? filterTasks(appState.tasks, appState.filters) : [];
+  const prevEditingIndex =
+    prevEditingId !== null ? prevVisible.findIndex((t) => t.id === prevEditingId) : 0;
 
   const loaded = storage.load();
   appState.tasks = loaded.tasks;
   appState.storageStatus = mapLoadResultToStorageStatus(loaded);
 
-  if (
-    appState.undoBuffer &&
-    appState.undoBuffer.task &&
-    appState.tasks.some((t) => t.id === appState.undoBuffer.task.id)
-  ) {
-    clearUndoBuffer();
-  }
+  clearUndoBuffer();
 
-  let deletedWhileEditing = false;
+  const nextVisible = filterTasks(appState.tasks, appState.filters);
+  let editCloseReason = null;
+
   if (appState.editingId !== null) {
     const stillExists = appState.tasks.some((t) => t.id === appState.editingId);
-    if (!stillExists) {
-      closeEditingState();
-      deletedWhileEditing = true;
+    ensureEditingVisible(nextVisible);
+    if (appState.editingId === null) {
+      editCloseReason = stillExists ? 'filtered' : 'deleted';
     }
   }
 
-  renderAll();
+  const renderedVisible = renderAll();
 
-  if (deletedWhileEditing) {
+  if (editCloseReason !== null) {
     if (wasInEditForm) {
-      focusElementSafely(dom.titleInput);
+      focusAfterListChange(renderedVisible, Math.max(0, prevEditingIndex), true);
+    } else if (hadUndoBuffer && wasInUndoToast) {
+      focusAfterListChange(renderedVisible, 0, true);
     }
-    announcePolite('La tarea que estabas editando fue eliminada en otra pestaña.');
+    announcePolite(
+      editCloseReason === 'deleted'
+        ? 'La tarea que estabas editando fue eliminada en otra pestaña.'
+        : 'La tarea que estabas editando dejó de ser visible con los filtros activos tras un cambio en otra pestaña. Se cerró la edición.',
+    );
     return;
   }
 
   if (wasInEditTitle) {
     const nextEditInput = document.getElementById('task-edit-title');
     if (focusElementSafely(nextEditInput) && selectionStart !== null && selectionEnd !== null) {
-      nextEditInput.setSelectionRange(selectionStart, selectionEnd);
+      const maxPos = nextEditInput.value.length;
+      nextEditInput.setSelectionRange(
+        Math.min(selectionStart, maxPos),
+        Math.min(selectionEnd, maxPos),
+      );
     }
   } else if (wasInEditPriority) {
     const nextEditPriority = document.getElementById('task-edit-priority');
     focusElementSafely(nextEditPriority);
+  } else if (wasInEditSave) {
+    const editingCard = findTaskCardById(appState.editingId);
+    const nextSaveBtn = editingCard ? editingCard.querySelector('.task-btn-save') : null;
+    if (!focusElementSafely(nextSaveBtn)) {
+      focusElementSafely(dom.titleInput);
+    }
+  } else if (wasInEditCancel) {
+    const editingCard = findTaskCardById(appState.editingId);
+    const nextCancelBtn = editingCard ? editingCard.querySelector('.task-btn-cancel') : null;
+    if (!focusElementSafely(nextCancelBtn)) {
+      focusElementSafely(dom.titleInput);
+    }
+  } else if (hadUndoBuffer && wasInUndoToast) {
+    focusAfterListChange(renderedVisible, 0, true);
   }
 
   announcePolite('Lista sincronizada con otra pestaña.');

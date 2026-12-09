@@ -370,7 +370,7 @@ describe('Restablecimiento idempotente con reset() / resetStorage() (CA-12)', ()
     assert.deepEqual(firstReset, { ok: true, errorCode: null, message: null });
     assert.deepEqual(
       fake.calls.map((c) => c.op),
-      ['removeItem', 'setItem'],
+      ['getItem', 'removeItem', 'setItem'],
     );
     const snapshotAfterFirst = fake.data.get(STORAGE_KEY);
     assert.deepEqual(JSON.parse(snapshotAfterFirst), { version: 1, tasks: [] });
@@ -388,9 +388,14 @@ describe('Restablecimiento idempotente con reset() / resetStorage() (CA-12)', ()
       message: null,
     });
 
-    // También restablece conservando tareas válidas en memoria de manera idempotente
+    // También restablece conservando tareas válidas en memoria sin borrar previamente
     const validList = [sampleTask()];
+    fake.calls.length = 0;
     const resetWithTasks1 = store.reset(validList);
+    assert.deepEqual(
+      fake.calls.map((c) => c.op),
+      ['getItem', 'setItem'],
+    );
     const after1 = fake.data.get(STORAGE_KEY);
     const resetWithTasks2 = store.reset(validList);
     const after2 = fake.data.get(STORAGE_KEY);
@@ -399,5 +404,104 @@ describe('Restablecimiento idempotente con reset() / resetStorage() (CA-12)', ()
     assert.equal(resetWithTasks2.ok, true);
     assert.equal(after1, after2);
     assert.deepEqual(store.load().tasks, validList);
+  });
+
+  it('B-01 / DEF-QA-01: reset() ante QuotaExceededError conserva intacto el snapshot previo en taskflow:v1', () => {
+    const existingTask = sampleTask({ id: 'persisted-1', titulo: 'Snapshot previo intacto' });
+    const newTask = sampleTask({
+      id: 'in-memory-2',
+      titulo: 'Nueva tarea que excede cuota',
+      creadaEn: '2026-12-09T11:00:00.000Z',
+      actualizadaEn: '2026-12-09T11:00:00.000Z',
+    });
+    const initialSnapshot = JSON.stringify({
+      version: SCHEMA_VERSION,
+      tasks: [existingTask],
+    });
+    const quotaError = new DOMException('Quota exceeded', 'QuotaExceededError');
+
+    // Caso 1: reset(tasks) con tareas en memoria escribe directo con setItem sin removeItem previo
+    const fakeWithTasks = createFakeStorage(
+      { [STORAGE_KEY]: initialSnapshot },
+      {
+        setItem() {
+          throw quotaError;
+        },
+      },
+    );
+    const storeWithTasks = createTaskStorage({ storage: fakeWithTasks });
+    const failedNonEmptyReset = storeWithTasks.reset([newTask, existingTask]);
+
+    assert.equal(failedNonEmptyReset.ok, false);
+    assert.equal(failedNonEmptyReset.errorCode, 'QUOTA_EXCEEDED');
+    assert.equal(
+      fakeWithTasks.calls.some((c) => c.op === 'removeItem'),
+      false,
+      'No debe invocar removeItem cuando tasks.length > 0',
+    );
+    assert.equal(
+      fakeWithTasks.data.get(STORAGE_KEY),
+      initialSnapshot,
+      'El snapshot previo debe permanecer intacto ante QuotaExceededError',
+    );
+    assert.deepEqual(storeWithTasks.load().tasks, [existingTask]);
+
+    // Caso 2: reset([]) tras removeItem restaura previousRaw en catch si falla setItem
+    let failNextSet = true;
+    const fakeEmptyReset = createFakeStorage(
+      { [STORAGE_KEY]: initialSnapshot },
+      {
+        setItem(key, value, data) {
+          if (failNextSet) {
+            failNextSet = false;
+            throw quotaError;
+          }
+          data.set(key, String(value));
+        },
+      },
+    );
+    const storeEmptyReset = createTaskStorage({ storage: fakeEmptyReset });
+    const failedEmptyReset = storeEmptyReset.reset([]);
+
+    assert.equal(failedEmptyReset.ok, false);
+    assert.equal(failedEmptyReset.errorCode, 'QUOTA_EXCEEDED');
+    assert.equal(
+      fakeEmptyReset.data.get(STORAGE_KEY),
+      initialSnapshot,
+      'Si setItem falla tras removeItem en reset([]), debe restaurar previousRaw',
+    );
+    assert.deepEqual(storeEmptyReset.load().tasks, [existingTask]);
+  });
+
+  it('B-01: save() y reset() rechazan colecciones con IDs duplicados sin tocar localStorage', () => {
+    const initialSnapshot = JSON.stringify({
+      version: SCHEMA_VERSION,
+      tasks: [sampleTask({ id: 'base-1', titulo: 'Original' })],
+    });
+    const fake = createFakeStorage({ [STORAGE_KEY]: initialSnapshot });
+    const store = createTaskStorage({ storage: fake });
+
+    const taskA = sampleTask({ id: 'dup-1', titulo: 'Primera' });
+    const taskB = sampleTask({ id: 'dup-1', titulo: 'Duplicada exacta' });
+    const taskC = sampleTask({ id: '  dup-1  ', titulo: 'Duplicada tras trim' });
+
+    const saveExactDup = store.save([taskA, taskB]);
+    assert.equal(saveExactDup.ok, false);
+    assert.equal(saveExactDup.errorCode, 'WRITE_ERROR');
+
+    const saveTrimDup = store.save([taskA, taskC]);
+    assert.equal(saveTrimDup.ok, false);
+    assert.equal(saveTrimDup.errorCode, 'WRITE_ERROR');
+
+    const resetDup = store.reset([taskA, taskB]);
+    assert.equal(resetDup.ok, false);
+    assert.equal(resetDup.errorCode, 'WRITE_ERROR');
+
+    assert.equal(
+      fake.calls.length,
+      0,
+      'No debe invocar métodos de Storage si la colección tiene IDs duplicados',
+    );
+    assert.equal(fake.data.get(STORAGE_KEY), initialSnapshot);
   });
 });
