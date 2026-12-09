@@ -1,0 +1,17 @@
+{
+  "esquema": 1,
+  "modo_autonomia": "guiado",
+  "nivel_ceremonia": "T1",
+  "rama_activa": "main",
+  "commit_base": null,
+  "ticket_activo": null,
+  "fase_actual": "INICIO",
+  "iteraciones_usadas": 0,
+  "limite_iteraciones": 3,
+  "delegaciones_usadas": 0,
+  "limite_delegaciones": 6,
+  "delegaciones": [],
+  "decisiones_pendientes_ceo": [],
+  "ultimo_punto_seguro": "Plantilla inicial sin trabajo de producto realizado",
+  "actualizado_utc": null
+}

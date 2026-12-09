@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "extensions": {
+    "recommendations": [
+      "openai.chatgpt"
+    ]
+  },
+  "settings": {
+    "files.encoding": "utf8",
+    "files.exclude": {
+      "**/.venv": true,
+      "**/__pycache__": true
+    }
+  }
+}
