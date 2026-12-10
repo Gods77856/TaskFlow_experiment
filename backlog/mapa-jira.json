@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "sincronizado_en": "2026-12-10T18:45:46-03:00",
+  "conector": "twg-cli v1.5.0 (OAuth Atlassian Cloud)",
+  "sitio": "facumauvecin.atlassian.net",
+  "espacio": {
+    "key": "TF",
+    "id": "10033",
+    "nombre": "TaskFlow Experimento ISW",
+    "tablero_id": 34,
+    "tablero_url": "https://facumauvecin.atlassian.net/jira/software/projects/TF/boards/34"
+  },
+  "repositorio_github": "https://github.com/Gods77856/TaskFlow_experiment",
+  "adaptacion_experimental": "DEC-00 (ADAPTACION_EXPERIMENTAL_SIN_HUMANO — ítems finalizados en Jira sin revisión humana de PR)",
+  "items": [
+    {
+      "local_id": "EPIC-TF",
+      "jira_key": "TF-1",
+      "jira_id": "10000",
+      "tipo": "Epic",
+      "estado_jira": "Finalizada",
+      "parent": null,
+      "url": "https://facumauvecin.atlassian.net/browse/TF-1",
+      "commit": "4d99259",
+      "pr": "v1.0.0-exp",
+      "github_url": "https://github.com/Gods77856/TaskFlow_experiment"
+    },
+    {
+      "local_id": "EXP-01",
+      "jira_key": "TF-2",
+      "jira_id": "10001",
+      "tipo": "Tarea",
+      "estado_jira": "Finalizada",
+      "parent": "TF-1",
+      "url": "https://facumauvecin.atlassian.net/browse/TF-2",
+      "commit": "c881400",
+      "pr": "PR-01",
+      "github_url": "https://github.com/Gods77856/TaskFlow_experiment/blob/main/docs/requisitos.md"
+    },
+    {
+      "local_id": "EXP-02",
+      "jira_key": "TF-3",
+      "jira_id": "10002",
+      "tipo": "Tarea",
+      "estado_jira": "Finalizada",
+      "parent": "TF-1",
+      "url": "https://facumauvecin.atlassian.net/browse/TF-3",
+      "commit": "46a7b97",
+      "pr": "PR-02",
+      "github_url": "https://github.com/Gods77856/TaskFlow_experiment/blob/main/docs/arquitectura.md"
+    },
+    {
+      "local_id": "EXP-03",
+      "jira_key": "TF-4",
+      "jira_id": "10003",
+      "tipo": "Historia",
+      "estado_jira": "Finalizada",
+      "parent": "TF-1",
+      "url": "https://facumauvecin.atlassian.net/browse/TF-4",
+      "commit": "851ebb2",
+      "pr": "PR-03",
+      "github_url": "https://github.com/Gods77856/TaskFlow_experiment/commit/851ebb2"
+    },
+    {
+      "local_id": "EXP-04",
+      "jira_key": "TF-5",
+      "jira_id": "10004",
+      "tipo": "Historia",
+      "estado_jira": "Finalizada",
+      "parent": "TF-1",
+      "url": "https://facumauvecin.atlassian.net/browse/TF-5",
+      "commit": "df22e25",
+      "pr": "PR-04",
+      "github_url": "https://github.com/Gods77856/TaskFlow_experiment/commit/df22e25"
+    },
+    {
+      "local_id": "EXP-05",
+      "jira_key": "TF-6",
+      "jira_id": "10005",
+      "tipo": "Tarea",
+      "estado_jira": "Finalizada",
+      "parent": "TF-1",
+      "url": "https://facumauvecin.atlassian.net/browse/TF-6",
+      "commit": "df22e25",
+      "pr": "PR-04",
+      "github_url": "https://github.com/Gods77856/TaskFlow_experiment/blob/main/docs/qa-informe.md"
+    },
+    {
+      "local_id": "EXP-06",
+      "jira_key": "TF-7",
+      "jira_id": "10006",
+      "tipo": "Tarea",
+      "estado_jira": "Finalizada",
+      "parent": "TF-1",
+      "url": "https://facumauvecin.atlassian.net/browse/TF-7",
+      "commit": "15e71f9",
+      "pr": "PR-05",
+      "github_url": "https://github.com/Gods77856/TaskFlow_experiment/blob/main/docs/informe-experimento.md"
+    }
+  ],
+  "dependencias": [
+    ["TF-2", "Blocks", "TF-3"],
+    ["TF-3", "Blocks", "TF-4"],
+    ["TF-3", "Blocks", "TF-5"],
+    ["TF-4", "Blocks", "TF-5"],
+    ["TF-4", "Blocks", "TF-6"],
+    ["TF-5", "Blocks", "TF-6"],
+    ["TF-6", "Blocks", "TF-7"]
+  ]
+}
