@@ -15,7 +15,7 @@ Estado: **ACTIVA (con adaptación experimental registrada)**. Base: F08, `Metodo
 
 ## Destinos y acceso
 - Sitio/proyecto Jira: **SIN CONECTOR EN ESTA SESIÓN** (se genera backlog local listo para sincronizar en `backlog/`).
-- Repositorio Git: **Local** en `C:\Users\Facu\.gemini\antigravity\scratch\experimento-taskflow` (`gh` no autenticado; sin remoto).
+- Repositorio Git: `experimento-taskflow` (preparado para publicación pública en GitHub bajo cuenta `Gods77856`).
 - Entorno de ejecución/pruebas: `node --test` (Node v24.18.0) + servidor estático local + subagente `browser`.
 
 ## Comandos verificados del proyecto

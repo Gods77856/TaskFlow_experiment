@@ -1,7 +1,7 @@
 # Informe Cuantitativo del Experimento ISW — TaskFlow (`v1.0.0-exp`)
 
 - **Fecha del experimento:** `2026-12-09` (`17:50:50-03:00` → cierre `~18:36-03:00`)
-- **Proyecto evaluado:** TaskFlow — aplicación web HTML5/CSS3/JS + `localStorage`, responsive, sin backend (`C:\Users\Facu\.gemini\antigravity\scratch\experimento-taskflow`)
+- **Proyecto evaluado:** TaskFlow — aplicación web HTML5/CSS3/JS + `localStorage`, responsive, sin backend (`experimento-taskflow`)
 - **Configuración bajo prueba:** Equipo ISW v2.0 en Antigravity (plugin nativo `isw-equipo` con 13 skills auto-descubiertas + 12 subagentes sandbox-safe + `contexto_proyecto.py` con `git-check`, `checkpoint` y `paquete`) en **Modo CEO (`ceo_autonomo`, Nivel `T2`)** bajo adaptación experimental `DEC-00`.
 
 > **Regla de honestidad de medición (`EFICIENCIA.md`):** Ninguna cifra fue inventada. Los tiempos, conteos de pruebas, defectos y bytes/caracteres de transcripts provienen directamente de los registros locales reales. Como Antigravity no expone contadores nativos de tokens facturados dentro de `transcript.jsonl` (`usage_entries: 0`), la columna de tokens se declara explícitamente como **estimación orientativa basada en caracteres (`total_chars / 4`)**, separada de los hechos medidos exactos.

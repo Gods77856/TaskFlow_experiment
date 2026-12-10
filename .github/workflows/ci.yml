@@ -1,0 +1,36 @@
+name: TaskFlow CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Syntax check (ES Modules)
+        run: |
+          node --check src/domain.js
+          node --check src/storage.js
+          node --check src/app.js
+
+      - name: Static security & CSP guard (no innerHTML / inline styles / external URLs)
+        run: |
+          ! grep -En 'innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|\.style\.' src/*.js
+          ! grep -En 'https?://|<style\b|\bon[a-z]+=' index.html
+
+      - name: Run automated tests (node --test)
+        run: node --test tests/*.test.mjs
